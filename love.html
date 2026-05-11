@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Для тебе ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #ff6b81;
+    color: white;
+}
+
+/* Текст */
+h1 {
+    margin-top: 80px;
+    font-size: 45px;
+    animation: fadeIn 2s ease;
+}
+
+p {
+    font-size: 20px;
+    animation: fadeIn 3s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Сердечка */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* Конверт */
+.envelope {
+    margin: 60px auto;
+    width: 140px;
+    height: 90px;
+    background: #fff;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: -45px;
+    left: 0;
+    border-left: 70px solid transparent;
+    border-right: 70px solid transparent;
+    border-bottom: 45px solid #fff;
+    transition: 0.5s;
+}
+
+.envelope.open:before {
+    transform: rotateX(180deg);
+    top: 0;
+}
+
+.envelope:hover {
+    transform: scale(1.1);
+}
+
+/* Відео */
+#videoContainer {
+    display: none;
+    margin-top: 20px;
+}
+
+video {
+    width: 80%;
+    max-width: 600px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<h1>Моя кохана ❤️</h1>
+<p>Ти — найкраще, що сталося в моєму житті 💕</p>
+<p>Натисни на конверт 👇</p>
+
+<div class="envelope" id="envelope" onclick="openLetter()"></div>
+
+<div id="videoContainer">
+    <video id="myVideo" controls>
+        <source src="love.mp4" type="video/mp4">
+        Твій браузер не підтримує відео
+    </video>
+</div>
+
+<!-- Музика -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Сердечка
+function createHearts() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHearts, 300);
+
+// Відкриття конверта
+function openLetter() {
+    const env = document.getElementById("envelope");
+    const container = document.getElementById("videoContainer");
+    const video = document.getElementById("myVideo");
+    const music = document.getElementById("music");
+
+    env.classList.add("open");
+
+    container.style.display = "block";
+    video.play();
+    music.play();
+}
+</script>
+
+</body>
+</html>
